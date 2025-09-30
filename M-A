@@ -1,0 +1,15 @@
+import bluetooth
+
+# Replace with Windows laptop Bluetooth MAC address
+target_address = "0C-9A-3C-EB-3F-2F"
+port = 3  # Standard RFCOMM port
+
+sock = bluetooth.BluetoothSocket(bluetooth.RFCOMM)
+sock.connect((target_address, port))
+
+# Send message (could be file content)
+message = "Hello from Linux via Bluetooth!"
+sock.send(message)
+
+sock.close()
+print("Message sent!")
